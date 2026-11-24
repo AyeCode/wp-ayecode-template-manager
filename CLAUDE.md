@@ -22,7 +22,7 @@ This is a **Composer library** (`ayecode/wp-ayecode-template-manager`) intended 
 
 | Class | Role |
 |---|---|
-| `Loader` | Boots the package; checks for `AyeCode\SettingsFramework\Settings_Framework` dependency, then initializes `TemplateManager` (always) and `Settings` plus `PagesList` (admin only). |
+| `Loader` | Boots the package; checks for `AyeCode\SettingsFramework\Settings_Framework` dependency, then initializes `TemplateManager` (always) and `Settings`, `PagesList` and `EditorNotice` (admin only). |
 | `Registry` | Singleton. Fires the `ayecode_register_templates` filter to collect template definitions from host plugins, validates structure, and caches results. **Source of truth** for what templates exist. |
 | `TemplateManager` | Singleton. Builds the display rows: derived state, source, edit URL, override info. Row IDs are `product:key`. |
 | `State` | Static. Derives `default|customized|missing|draft` from the page content hash (classic) or the customized block template (block themes). Stamps `_ayecode_template_default_hash`. |
@@ -31,6 +31,7 @@ This is a **Composer library** (`ayecode/wp-ayecode-template-manager`) intended 
 | `Overrides\Manager` + `Overrides\Provider` | Theme builder override detection. Providers: `ElementorPro`, `Bricks`, `Divi`. Filter `ayecode_template_override_providers`. |
 | `Settings` | Extends `AyeCode\SettingsFramework\Settings_Framework`. Renders Appearance > Templates and handles AJAX (`get_templates`, `create_override`, `update_template`, `delete_override`, `restore_template`, `recreate_template`). |
 | `PagesList` | wp-admin > Pages integration: hides layout pages from All, adds a "Templates" view, post state labels and a row action. Filter `ayecode_hide_layout_pages`. |
+| `EditorNotice` | Singleton, admin only. Warns in the block and classic editors when the page being edited is not the live design (block template or theme builder override) and links to what is. Filter `ayecode_template_editor_notice`. |
 | `Environment` | Static singleton. Detects block theme vs classic theme, and which page builders are active. Results are cached and filterable via `ayecode_template_environment`. |
 | `Helpers` | Static utility methods for host plugins: `create_template()`, `stamp_default_content()`, `maybe_stamp_default_content()`, `restore_template()`, `recreate_template()`. |
 
@@ -48,6 +49,7 @@ See `docs/plugin-integration-guide.md`. Items need `post_id` and/or `fse_slug`, 
 - `ayecode_template_environment` - extend/override environment detection
 - `ayecode_template_manager_sections` - inject additional sidebar sections into the Settings UI
 - `ayecode_hide_layout_pages` - keep layout pages in the Pages "All" view
+- `ayecode_template_editor_notice` - change or suppress the editor notice for a template page
 - `ayecode_before_restore_template` / `ayecode_template_restored` / `ayecode_template_created` - lifecycle actions
 - `ayecode_template_edit_url` - override the edit URL for a specific template post
 

@@ -8,6 +8,7 @@ All notable changes to the AyeCode Template Manager will be documented in this f
 - Missing pages shown with a Recreate action instead of disappearing - ADDED
 - Restore default, assign a different page, change slug and per post type overrides (Add Template) - ADDED
 - Pages list: layout pages hidden from All, "Templates" view and post state labels - ADDED
+- Editor notice on template pages that are not the live design, with a link to the block template or theme builder template that is - ADDED
 - Bulk actions and Delete on core templates removed - CHANGED
 - Bricks edit URL corrected to ?bricks=run - FIXED
 - Debug output left in the update handler - FIXED

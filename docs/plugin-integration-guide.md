@@ -170,6 +170,7 @@ Filters:
 - `ayecode_template_edit_url( $url, $post_id, $builder, $template_type )`
 - `ayecode_before_create_template( $page_args, $template_key, $config )`
 - `ayecode_hide_layout_pages( $hide )`
+- `ayecode_template_editor_notice( $notice, $post_id, $registered, $environment, $override )` - the notice shown in the editor when a template page is not the live design. `$notice` is an array with `message`, `url` and `label`, or null. Return null to show none, for example when your plugin renders the page content itself.
 
 Actions:
 
