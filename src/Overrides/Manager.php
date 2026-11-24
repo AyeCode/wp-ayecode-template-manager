@@ -31,8 +31,13 @@ class Manager {
 	public static function get_providers( $environment ) {
 		$providers = array(
 			new ElementorPro(),
-			new Bricks(),
 			new Divi(),
+			new AstraPro(),
+			new KadencePro(),
+			new GeneratePress(),
+			new BeaverThemer(),
+			new Bricks(),
+			new Oxygen(),
 		);
 
 		/**

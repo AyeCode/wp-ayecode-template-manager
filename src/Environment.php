@@ -48,22 +48,28 @@ class Environment {
 	private static function detect() {
 		$environment = array(
 			// Theme detection
-			'block_theme'   => self::is_block_theme(),
-			'classic_theme' => ! self::is_block_theme(),
+			'block_theme'      => self::is_block_theme(),
+			'classic_theme'    => ! self::is_block_theme(),
 
 			// Page Builders
-			'gutenberg'         => self::has_gutenberg(),
-			'elementor'         => self::has_elementor(),
-			'elementor_pro'     => self::has_elementor_pro(),
-			'wpbakery'          => self::has_wpbakery(),
-			'divi'              => self::has_divi(),
-			'beaver_builder'    => self::has_beaver_builder(),
-			'brizy'             => self::has_brizy(),
-			'oxygen'            => self::has_oxygen(),
-			'thrive_architect'  => self::has_thrive_architect(),
-			'breakdance'        => self::has_breakdance(),
-			'siteorigin'        => self::has_siteorigin(),
-			'bricks'            => self::has_bricks(),
+			'gutenberg'        => self::has_gutenberg(),
+			'elementor'        => self::has_elementor(),
+			'elementor_pro'    => self::has_elementor_pro(),
+			'wpbakery'         => self::has_wpbakery(),
+			'divi'             => self::has_divi(),
+			'beaver_builder'   => self::has_beaver_builder(),
+			'brizy'            => self::has_brizy(),
+			'oxygen'           => self::has_oxygen(),
+			'thrive_architect' => self::has_thrive_architect(),
+			'breakdance'       => self::has_breakdance(),
+			'siteorigin'       => self::has_siteorigin(),
+			'bricks'           => self::has_bricks(),
+
+			// Theme builder add-ons.
+			'astra_pro'        => defined( 'ASTRA_EXT_VER' ),
+			'kadence_pro'      => defined( 'KTP_VERSION' ),
+			'gp_premium'       => defined( 'GP_PREMIUM_VERSION' ),
+			'beaver_themer'    => defined( 'FL_THEME_BUILDER_VERSION' ),
 		);
 
 		/**

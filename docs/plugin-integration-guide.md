@@ -148,7 +148,7 @@ On classic themes the package clones the base page (content and builder meta) in
 
 ## 3. Optional: theme builder providers
 
-Elementor Pro, Bricks and Divi Theme Builder are detected out of the box. Add another builder by implementing `AyeCode\Templates\Overrides\Provider` and registering it:
+Elementor Pro, Divi Theme Builder, Astra Site Builder, Kadence Elements, GeneratePress Elements, Beaver Themer, Bricks and Oxygen are detected out of the box. Add another builder by implementing `AyeCode\Templates\Overrides\Provider` and registering it:
 
 ```php
 add_filter( 'ayecode_template_override_providers', function ( $providers, $environment ) {

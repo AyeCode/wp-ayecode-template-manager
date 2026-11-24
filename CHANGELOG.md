@@ -9,6 +9,7 @@ All notable changes to the AyeCode Template Manager will be documented in this f
 - Restore default, assign a different page, change slug and per post type overrides (Add Template) - ADDED
 - Pages list: layout pages hidden from All, "Templates" view and post state labels - ADDED
 - Editor notice on template pages that are not the live design, with a link to the block template or theme builder template that is - ADDED
+- Theme builder override detection for Astra Site Builder, Kadence Elements, GeneratePress Elements, Beaver Themer and Oxygen - ADDED
 - Bulk actions and Delete on core templates removed - CHANGED
 - Bricks edit URL corrected to ?bricks=run - FIXED
 - Debug output left in the update handler - FIXED

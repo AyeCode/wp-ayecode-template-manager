@@ -28,7 +28,7 @@ This is a **Composer library** (`ayecode/wp-ayecode-template-manager`) intended 
 | `State` | Static. Derives `default|customized|missing|draft` from the page content hash (classic) or the customized block template (block themes). Stamps `_ayecode_template_default_hash`. |
 | `Fse` | Static. Block template lookup, Site Editor URLs, reset (delete customized copy) and creation of per post type `wp_template` overrides. |
 | `Router` | Static. Edit URL and "edited with" label: theme builder override, Site Editor, or the page's builder detected from post meta. |
-| `Overrides\Manager` + `Overrides\Provider` | Theme builder override detection. Providers: `ElementorPro`, `Bricks`, `Divi`. Filter `ayecode_template_override_providers`. |
+| `Overrides\Manager` + `Overrides\Provider` | Theme builder override detection. Providers: `ElementorPro`, `Divi`, `AstraPro`, `KadencePro`, `GeneratePress`, `BeaverThemer`, `Bricks`, `Oxygen`. All but `ElementorPro`, `Divi` and `Bricks` extend `Overrides\PostTypeProvider`. Filter `ayecode_template_override_providers`. |
 | `Settings` | Extends `AyeCode\SettingsFramework\Settings_Framework`. Renders Appearance > Templates and handles AJAX (`get_templates`, `create_override`, `update_template`, `delete_override`, `restore_template`, `recreate_template`). |
 | `PagesList` | wp-admin > Pages integration: hides layout pages from All, adds a "Templates" view, post state labels and a row action. Filter `ayecode_hide_layout_pages`. |
 | `EditorNotice` | Singleton, admin only. Warns in the block and classic editors when the page being edited is not the live design (block template or theme builder override) and links to what is. Filter `ayecode_template_editor_notice`. |
