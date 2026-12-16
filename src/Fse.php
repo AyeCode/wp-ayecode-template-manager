@@ -21,7 +21,7 @@ class Fse {
 	 *
 	 * @var array
 	 */
-	private static $cache = array();
+	private static $cache = [];
 
 	/**
 	 * Find a block template (or template part) by slug.
@@ -45,7 +45,7 @@ class Fse {
 			return self::$cache[ $cache_key ];
 		}
 
-		$templates = get_block_templates( array( 'slug__in' => array( $slug ) ), $type );
+		$templates = get_block_templates( [ 'slug__in' => [ $slug ] ], $type );
 
 		self::$cache[ $cache_key ] = ! empty( $templates[0] ) ? $templates[0] : null;
 
@@ -83,20 +83,20 @@ class Fse {
 		// WordPress 6.8 moved the Site Editor to path based routing.
 		if ( version_compare( $wp_version, '6.8', '>=' ) ) {
 			return add_query_arg(
-				array(
+				[
 					'p'      => '/' . $type . '/' . $template_id,
 					'canvas' => 'edit',
-				),
+				],
 				admin_url( 'site-editor.php' )
 			);
 		}
 
 		return add_query_arg(
-			array(
+			[
 				'postId'   => $template_id,
 				'postType' => $type,
 				'canvas'   => 'edit',
-			),
+			],
 			admin_url( 'site-editor.php' )
 		);
 	}
@@ -146,16 +146,16 @@ class Fse {
 		}
 
 		$post_id = wp_insert_post(
-			array(
+			[
 				'post_type'    => $type,
 				'post_name'    => $slug,
 				'post_title'   => $title,
 				'post_content' => $content,
 				'post_status'  => 'publish',
-				'tax_input'    => array(
-					'wp_theme' => array( get_stylesheet() ),
-				),
-			),
+				'tax_input'    => [
+					'wp_theme' => [ get_stylesheet() ],
+				],
+			],
 			true
 		);
 
@@ -165,7 +165,7 @@ class Fse {
 
 		// tax_input is ignored when the current user cannot assign terms, so set
 		// the theme term explicitly to be safe.
-		wp_set_post_terms( $post_id, array( get_stylesheet() ), 'wp_theme' );
+		wp_set_post_terms( $post_id, [ get_stylesheet() ], 'wp_theme' );
 
 		self::clear_cache();
 
@@ -189,6 +189,6 @@ class Fse {
 	 * Clear the per-request lookup cache.
 	 */
 	public static function clear_cache() {
-		self::$cache = array();
+		self::$cache = [];
 	}
 }

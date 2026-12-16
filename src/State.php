@@ -169,7 +169,7 @@ class State {
 			$content = serialize_blocks( $blocks );
 		}
 
-		$content = str_replace( array( "\r\n", "\r" ), "\n", $content );
+		$content = str_replace( [ "\r\n", "\r" ], "\n", $content );
 		$content = preg_replace( '/\s+/', ' ', $content );
 
 		return trim( $content );
@@ -195,11 +195,11 @@ class State {
 	 * @return array
 	 */
 	public static function labels() {
-		return array(
+		return [
 			self::STATE_DEFAULT    => __( 'Default', 'ayecode-connect' ),
 			self::STATE_CUSTOMIZED => __( 'Customized', 'ayecode-connect' ),
 			self::STATE_MISSING    => __( 'Missing', 'ayecode-connect' ),
 			self::STATE_DRAFT      => __( 'Draft', 'ayecode-connect' ),
-		);
+		];
 	}
 }

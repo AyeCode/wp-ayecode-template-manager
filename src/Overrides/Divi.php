@@ -67,19 +67,19 @@ class Divi implements Provider {
 				continue;
 			}
 
-			$match = array(
+			$match = [
 				'builder'  => $this->get_slug(),
 				'id'       => $template_id,
 				'title'    => get_the_title( $template_id ),
 				'label'    => sprintf( 'Divi Theme Builder: %s', get_the_title( $template_id ) ),
 				'edit_url' => add_query_arg(
-					array(
+					[
 						'et_fb' => '1',
 						'et_tb' => '1',
-					),
+					],
 					get_permalink( $body_id )
 				),
-			);
+			];
 
 			$use_on = get_post_meta( $template_id, '_et_use_on', false );
 

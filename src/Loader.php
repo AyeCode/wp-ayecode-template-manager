@@ -25,18 +25,18 @@ class Loader {
 	public function __construct() {
 
 		if ( ! class_exists( '\AyeCode\SettingsFramework\Settings_Framework' ) ) {
-			add_action( 'admin_notices', array( $this, 'missing_framework_notice' ) );
+			add_action( 'admin_notices', [ $this, 'missing_framework_notice' ] );
 			return;
 		}
 
 		// Boot at priority 11 so both singletons initialise after this Loader
 		// runs at priority 10, but before `init` fires.
-		add_action( 'plugins_loaded', array( 'AyeCode\Templates\TemplateManager', 'instance' ), 11 );
+		add_action( 'plugins_loaded', [ 'AyeCode\Templates\TemplateManager', 'instance' ], 11 );
 
 		if ( is_admin() ) {
-			add_action( 'plugins_loaded', array( 'AyeCode\Templates\Settings', 'instance' ), 11 );
-			add_action( 'plugins_loaded', array( 'AyeCode\Templates\PagesList', 'instance' ), 11 );
-			add_action( 'plugins_loaded', array( 'AyeCode\Templates\EditorNotice', 'instance' ), 11 );
+			add_action( 'plugins_loaded', [ 'AyeCode\Templates\Settings', 'instance' ], 11 );
+			add_action( 'plugins_loaded', [ 'AyeCode\Templates\PagesList', 'instance' ], 11 );
+			add_action( 'plugins_loaded', [ 'AyeCode\Templates\EditorNotice', 'instance' ], 11 );
 		}
 	}
 

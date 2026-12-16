@@ -36,7 +36,7 @@ class Bricks implements Provider {
 		$type = 'archive' === $location ? 'archive' : 'content';
 
 		$templates = get_posts(
-			array(
+			[
 				'post_type'      => 'bricks_template',
 				'post_status'    => 'publish',
 				'posts_per_page' => 50,
@@ -44,21 +44,21 @@ class Bricks implements Provider {
 				'no_found_rows'  => true,
 				'meta_key'       => '_bricks_template_type', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
 				'meta_value'     => $type, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
-			)
+			]
 		);
 
 		foreach ( $templates as $template_id ) {
 			$settings   = get_post_meta( $template_id, '_bricks_template_settings', true );
-			$conditions = ! empty( $settings['templateConditions'] ) && is_array( $settings['templateConditions'] ) ? $settings['templateConditions'] : array();
+			$conditions = ! empty( $settings['templateConditions'] ) && is_array( $settings['templateConditions'] ) ? $settings['templateConditions'] : [];
 
 			if ( $this->conditions_match( $conditions, $post_type, $location ) ) {
-				return array(
+				return [
 					'builder'  => $this->get_slug(),
 					'id'       => $template_id,
 					'title'    => get_the_title( $template_id ),
 					'label'    => sprintf( 'Bricks: %s', get_the_title( $template_id ) ),
 					'edit_url' => add_query_arg( 'bricks', 'run', get_permalink( $template_id ) ),
-				);
+				];
 			}
 		}
 
@@ -89,15 +89,15 @@ class Bricks implements Provider {
 			}
 
 			if ( 'single' === $location && 'postType' === $main ) {
-				$types = isset( $condition['postType'] ) ? (array) $condition['postType'] : array();
+				$types = isset( $condition['postType'] ) ? (array) $condition['postType'] : [];
 				if ( in_array( $post_type, $types, true ) ) {
 					$matched = true;
 				}
 			}
 
 			if ( 'archive' === $location && 'archiveType' === $main ) {
-				$archive_types = isset( $condition['archiveType'] ) ? (array) $condition['archiveType'] : array();
-				$archive_cpts  = isset( $condition['archivePostTypes'] ) ? (array) $condition['archivePostTypes'] : array();
+				$archive_types = isset( $condition['archiveType'] ) ? (array) $condition['archiveType'] : [];
+				$archive_cpts  = isset( $condition['archivePostTypes'] ) ? (array) $condition['archivePostTypes'] : [];
 
 				if ( in_array( 'any', $archive_types, true ) ) {
 					$matched = true;

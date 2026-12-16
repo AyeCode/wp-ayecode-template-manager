@@ -45,9 +45,9 @@ class GeneratePress extends PostTypeProvider {
 		}
 
 		$conditions = get_post_meta( $template_id, '_generate_element_display_conditions', true );
-		$rules      = array();
+		$rules      = [];
 
-		foreach ( is_array( $conditions ) ? $conditions : array() as $condition ) {
+		foreach ( is_array( $conditions ) ? $conditions : [] as $condition ) {
 			// A condition narrowed to one object does not cover the whole post type.
 			if ( ! empty( $condition['rule'] ) && empty( $condition['object'] ) ) {
 				$rules[] = $condition['rule'];
@@ -55,8 +55,8 @@ class GeneratePress extends PostTypeProvider {
 		}
 
 		$covering = 'archive' === $location
-			? array( 'general:site', 'general:archive', 'archive:' . $post_type )
-			: array( 'general:site', 'general:singular', 'post:' . $post_type );
+			? [ 'general:site', 'general:archive', 'archive:' . $post_type ]
+			: [ 'general:site', 'general:singular', 'post:' . $post_type ];
 
 		return $this->has_rule( $rules, $covering );
 	}

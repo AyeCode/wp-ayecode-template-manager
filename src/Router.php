@@ -58,32 +58,32 @@ class Router {
 	 */
 	public static function get_source( $post_id, $template_data, $environment, $override = null ) {
 		if ( ! empty( $override ) ) {
-			return array(
+			return [
 				'key'   => $override['builder'],
 				'label' => $override['label'],
-			);
+			];
 		}
 
 		if ( ! empty( $environment['block_theme'] ) && ! empty( $template_data['fse_slug'] ) ) {
-			return array(
+			return [
 				'key'   => 'site_editor',
 				'label' => __( 'Site Editor', 'ayecode-connect' ),
-			);
+			];
 		}
 
 		if ( empty( $post_id ) || ! get_post( $post_id ) ) {
-			return array(
+			return [
 				'key'   => '',
 				'label' => '',
-			);
+			];
 		}
 
 		$builder = self::detect_builder( $post_id, $environment );
 
-		return array(
+		return [
 			'key'   => $builder,
 			'label' => self::get_builder_label( $builder ),
-		);
+		];
 	}
 
 	/**
@@ -162,20 +162,20 @@ class Router {
 		switch ( $builder ) {
 			case 'elementor':
 				return add_query_arg(
-					array(
+					[
 						'post'   => $post_id,
 						'action' => 'elementor',
-					),
+					],
 					admin_url( 'post.php' )
 				);
 
 			case 'divi':
 				return add_query_arg(
-					array(
+					[
 						'post'   => $post_id,
 						'action' => 'edit',
 						'et_fb'  => '1',
-					),
+					],
 					admin_url( 'post.php' )
 				);
 
@@ -187,51 +187,51 @@ class Router {
 
 			case 'oxygen':
 				return add_query_arg(
-					array(
+					[
 						'page'  => 'ct_template',
 						'ct_id' => $post_id,
-					),
+					],
 					admin_url( 'admin.php' )
 				);
 
 			case 'brizy':
 				return add_query_arg(
-					array(
+					[
 						'post'   => $post_id,
 						'action' => 'edit-with-brizy',
-					),
+					],
 					admin_url( 'post.php' )
 				);
 
 			case 'thrive_architect':
 				return add_query_arg(
-					array(
+					[
 						'post'   => $post_id,
 						'tve'    => 'true',
 						'action' => 'architect',
-					),
+					],
 					admin_url( 'post.php' )
 				);
 
 			case 'breakdance':
 				return add_query_arg(
-					array(
+					[
 						'page' => 'breakdance',
 						'id'   => $post_id,
-					),
+					],
 					admin_url( 'admin.php' )
 				);
 
 			case 'wpbakery':
 				return add_query_arg(
-					array(
+					[
 						'post'           => $post_id,
 						'action'         => 'edit',
 						'classic-editor' => '',
 						'vc_editable'    => 'true',
 						'vc_post_type'   => get_post_type( $post_id ),
 						'_vcnonce'       => wp_create_nonce( 'vc-admin-nonce' ),
-					),
+					],
 					admin_url( 'post.php' )
 				);
 
@@ -239,10 +239,10 @@ class Router {
 			case 'classic_editor':
 			default:
 				return add_query_arg(
-					array(
+					[
 						'post'   => $post_id,
 						'action' => 'edit',
-					),
+					],
 					admin_url( 'post.php' )
 				);
 		}
@@ -255,7 +255,7 @@ class Router {
 	 * @return string
 	 */
 	public static function get_builder_label( $builder ) {
-		$names = array(
+		$names = [
 			'elementor'        => 'Elementor',
 			'elementor_pro'    => 'Elementor Pro',
 			'divi'             => 'Divi',
@@ -273,7 +273,7 @@ class Router {
 			'gutenberg'        => __( 'Block Editor', 'ayecode-connect' ),
 			'classic_editor'   => __( 'Classic Editor', 'ayecode-connect' ),
 			'site_editor'      => __( 'Site Editor', 'ayecode-connect' ),
-		);
+		];
 
 		return isset( $names[ $builder ] ) ? $names[ $builder ] : 'WordPress';
 	}

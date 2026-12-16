@@ -44,8 +44,8 @@ class BeaverThemer extends PostTypeProvider {
 		}
 
 		$covering = 'archive' === $location
-			? array( 'general:site', 'general:archive', 'archive:' . $post_type )
-			: array( 'general:site', 'general:single', 'post:' . $post_type );
+			? [ 'general:site', 'general:archive', 'archive:' . $post_type ]
+			: [ 'general:site', 'general:single', 'post:' . $post_type ];
 
 		return $this->has_rule( get_post_meta( $template_id, '_fl_theme_builder_locations', true ), $covering );
 	}

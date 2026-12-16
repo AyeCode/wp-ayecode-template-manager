@@ -33,23 +33,23 @@ class ElementorPro implements Provider {
 	 * {@inheritdoc}
 	 */
 	public function find( $post_type, $location ) {
-		$types = 'archive' === $location ? array( 'archive' ) : array( 'single', 'single-post' );
+		$types = 'archive' === $location ? [ 'archive' ] : [ 'single', 'single-post' ];
 
 		$templates = get_posts(
-			array(
+			[
 				'post_type'      => 'elementor_library',
 				'post_status'    => 'publish',
 				'posts_per_page' => 50,
 				'fields'         => 'ids',
 				'no_found_rows'  => true,
-				'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
-					array(
+				'meta_query'     => [ // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
+					[
 						'key'     => '_elementor_template_type',
 						'value'   => $types,
 						'compare' => 'IN',
-					),
-				),
-			)
+					],
+				],
+			]
 		);
 
 		foreach ( $templates as $template_id ) {
@@ -60,19 +60,19 @@ class ElementorPro implements Provider {
 			}
 
 			if ( $this->conditions_match( $conditions, $post_type, $location ) ) {
-				return array(
+				return [
 					'builder'  => $this->get_slug(),
 					'id'       => $template_id,
 					'title'    => get_the_title( $template_id ),
 					'label'    => sprintf( 'Elementor Pro: %s', get_the_title( $template_id ) ),
 					'edit_url' => add_query_arg(
-						array(
+						[
 							'post'   => $template_id,
 							'action' => 'elementor',
-						),
+						],
 						admin_url( 'post.php' )
 					),
-				);
+				];
 			}
 		}
 

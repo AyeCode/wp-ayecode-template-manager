@@ -53,7 +53,7 @@ class Settings extends \AyeCode\SettingsFramework\Settings_Framework {
 		parent::__construct();
 
 		// Hook into AJAX actions for list_table operations.
-		add_action( 'asf_execute_tool_' . $this->page_slug, array( $this, 'ajax_actions' ), 10, 2 );
+		add_action( 'asf_execute_tool_' . $this->page_slug, [ $this, 'ajax_actions' ], 10, 2 );
 	}
 
 	/**
@@ -75,7 +75,7 @@ class Settings extends \AyeCode\SettingsFramework\Settings_Framework {
 		$registered_templates = $registry->get_registered_templates();
 		$environment          = Environment::get();
 
-		$sections = array();
+		$sections = [];
 
 		$sections[] = $this->build_section(
 			'all_templates',
@@ -106,9 +106,9 @@ class Settings extends \AyeCode\SettingsFramework\Settings_Framework {
 		 */
 		$sections = apply_filters( 'ayecode_template_manager_sections', $sections );
 
-		return array(
+		return [
 			'sections' => $sections,
-		);
+		];
 	}
 
 	/**
@@ -123,32 +123,32 @@ class Settings extends \AyeCode\SettingsFramework\Settings_Framework {
 	 * @return array
 	 */
 	private function build_section( $id, $name, $icon, $product_data, $environment, $show_product ) {
-		$columns = array(
-			'name_desc' => array( 'label' => __( 'Template', 'ayecode-connect' ) ),
-			'usage'     => array( 'label' => __( 'Applies to', 'ayecode-connect' ) ),
-			'source'    => array( 'label' => __( 'Edited with', 'ayecode-connect' ) ),
-			'state'     => array( 'label' => __( 'State', 'ayecode-connect' ) ),
-		);
+		$columns = [
+			'name_desc' => [ 'label' => __( 'Template', 'ayecode-connect' ) ],
+			'usage'     => [ 'label' => __( 'Applies to', 'ayecode-connect' ) ],
+			'source'    => [ 'label' => __( 'Edited with', 'ayecode-connect' ) ],
+			'state'     => [ 'label' => __( 'State', 'ayecode-connect' ) ],
+		];
 
 		if ( $show_product ) {
-			$columns['product'] = array( 'label' => __( 'Product', 'ayecode-connect' ) );
+			$columns['product'] = [ 'label' => __( 'Product', 'ayecode-connect' ) ];
 		}
 
-		$variants   = $product_data && ! empty( $product_data['variants'] ) ? $product_data['variants'] : array();
+		$variants   = $product_data && ! empty( $product_data['variants'] ) ? $product_data['variants'] : [];
 		$can_create = ! empty( $variants['bases'] ) && ! empty( $variants['post_types'] );
 
 		$description = ! empty( $environment['block_theme'] )
 			? __( 'Your theme is a block theme, so these templates are edited in the Site Editor. Pages listed here only provide the URL.', 'ayecode-connect' )
 			: __( 'Each template is a page whose content is rendered inside your theme. Edit it with whichever builder you use.', 'ayecode-connect' );
 
-		return array(
+		return [
 			'id'           => $id,
 			'name'         => $name,
 			'icon'         => $icon,
 			'type'         => 'list_table',
 			'description'  => $description,
 
-			'table_config' => array(
+			'table_config' => [
 				'singular'         => __( 'Template', 'ayecode-connect' ),
 				'plural'           => __( 'Templates', 'ayecode-connect' ),
 				'ajax_action_get'  => 'get_templates',
@@ -156,67 +156,67 @@ class Settings extends \AyeCode\SettingsFramework\Settings_Framework {
 				'can_create'       => $can_create,
 				'columns'          => $columns,
 
-				'statuses'         => array(
+				'statuses'         => [
 					'status_key' => 'state_key',
-					'labels'     => array(
+					'labels'     => [
 						'customized' => __( 'Customized', 'ayecode-connect' ),
 						'attention'  => __( 'Needs attention', 'ayecode-connect' ),
-					),
-				),
+					],
+				],
 
-				'row_actions'      => array(
-					'edit'     => array(
+				'row_actions'      => [
+					'edit'     => [
 						'label'   => __( 'Edit', 'ayecode-connect' ),
 						'icon'    => 'fa-solid fa-pen-to-square',
 						'link'    => '{{edit_url}}',
 						'target'  => '_blank',
 						'show_if' => 'item.edit_url',
-					),
-					'view'     => array(
+					],
+					'view'     => [
 						'label'   => __( 'View page', 'ayecode-connect' ),
 						'icon'    => 'fa-solid fa-eye',
 						'link'    => '{{view_url}}',
 						'target'  => '_blank',
 						'show_if' => 'item.can_view',
-					),
-					'restore'  => array(
+					],
+					'restore'  => [
 						'label'           => __( 'Restore default', 'ayecode-connect' ),
 						'icon'            => 'fa-solid fa-rotate-left',
 						'ajax_action'     => 'restore_template',
 						'confirm_message' => __( 'Restore this template to its default? Your customizations will be lost.', 'ayecode-connect' ),
 						'show_if'         => "item.state_key === 'customized'",
-					),
-					'recreate' => array(
+					],
+					'recreate' => [
 						'label'           => __( 'Recreate page', 'ayecode-connect' ),
 						'icon'            => 'fa-solid fa-wand-magic-sparkles',
 						'ajax_action'     => 'recreate_template',
 						'confirm_message' => __( 'Create a new page with the default content for this template?', 'ayecode-connect' ),
 						'show_if'         => "item.state_key === 'missing' && item.can_recreate",
-					),
-					'settings' => array(
+					],
+					'settings' => [
 						'label'   => __( 'Settings', 'ayecode-connect' ),
 						'icon'    => 'fa-solid fa-gear',
 						'action'  => 'edit',
 						'show_if' => "item.can_configure && item.state_key !== 'missing'",
-					),
-					'delete'   => array(
+					],
+					'delete'   => [
 						'label'   => __( 'Delete', 'ayecode-connect' ),
 						'icon'    => 'fa-solid fa-trash-can',
 						'action'  => 'delete',
 						'show_if' => 'item.is_override',
-					),
-				),
-			),
+					],
+				],
+			],
 
-			'modal_config' => array(
+			'modal_config' => [
 				'title_add'          => __( 'Add Template', 'ayecode-connect' ),
 				'title_edit'         => __( 'Template Settings', 'ayecode-connect' ),
 				'ajax_action_create' => 'create_override',
 				'ajax_action_update' => 'update_template',
 				'ajax_action_delete' => 'delete_override',
 				'fields'             => $this->get_modal_fields( $variants, $environment ),
-			),
-		);
+			],
+		];
 	}
 
 	/**
@@ -232,8 +232,8 @@ class Settings extends \AyeCode\SettingsFramework\Settings_Framework {
 		$is_create = "[%id%] == null || [%id%] == ''";
 		$is_edit   = "[%id%] != null && [%id%] != ''";
 
-		$bases      = array( '' => __( 'Select a template', 'ayecode-connect' ) );
-		$post_types = array( '' => __( 'Select a post type', 'ayecode-connect' ) );
+		$bases      = [ '' => __( 'Select a template', 'ayecode-connect' ) ];
+		$post_types = [ '' => __( 'Select a post type', 'ayecode-connect' ) ];
 
 		if ( ! empty( $variants['bases'] ) ) {
 			$bases += $variants['bases'];
@@ -246,60 +246,60 @@ class Settings extends \AyeCode\SettingsFramework\Settings_Framework {
 			? __( 'Creates a copy of a template for one post type in the Site Editor. The original keeps serving every other post type.', 'ayecode-connect' )
 			: __( 'Creates a copy of a template page for one post type. The original keeps serving every other post type.', 'ayecode-connect' );
 
-		return array(
-			array(
+		return [
+			[
 				'id'          => 'create_info',
 				'type'        => 'alert',
 				'alert_type'  => 'info',
 				'description' => $create_help,
 				'show_if'     => $is_create,
-			),
-			array(
+			],
+			[
 				'id'               => 'base',
 				'type'             => 'select',
 				'label'            => __( 'Based on', 'ayecode-connect' ),
 				'options'          => $bases,
-				'extra_attributes' => array( 'required' => true ),
+				'extra_attributes' => [ 'required' => true ],
 				'show_if'          => $is_create,
-			),
-			array(
+			],
+			[
 				'id'               => 'post_type',
 				'type'             => 'select',
 				'label'            => __( 'Post type', 'ayecode-connect' ),
 				'options'          => $post_types,
-				'extra_attributes' => array( 'required' => true ),
+				'extra_attributes' => [ 'required' => true ],
 				'show_if'          => $is_create,
-			),
-			array(
+			],
+			[
 				'id'               => 'name',
 				'type'             => 'text',
 				'label'            => __( 'Name', 'ayecode-connect' ),
 				'placeholder'      => __( 'Places Single Layout', 'ayecode-connect' ),
-				'extra_attributes' => array( 'required' => true ),
+				'extra_attributes' => [ 'required' => true ],
 				'show_if'          => $is_create,
-			),
-			array(
+			],
+			[
 				'id'          => 'edit_info',
 				'type'        => 'alert',
 				'alert_type'  => 'info',
 				'description' => __( 'Choose which page this template uses. The page you replace is not deleted, so you can switch back later.', 'ayecode-connect' ),
 				'show_if'     => $is_edit . ' && [%uses_page%] == true',
-			),
-			array(
+			],
+			[
 				'id'      => 'assign_page_id',
 				'type'    => 'select',
 				'label'   => __( 'Page', 'ayecode-connect' ),
 				'options' => $this->get_page_options(),
 				'show_if' => $is_edit . ' && [%uses_page%] == true',
-			),
-			array(
+			],
+			[
 				'id'          => 'page_slug',
 				'type'        => 'slug',
 				'label'       => __( 'Page slug', 'ayecode-connect' ),
 				'description' => __( 'The part of the URL that identifies this page.', 'ayecode-connect' ),
 				'show_if'     => $is_edit . " && [%type%] == 'page'",
-			),
-		);
+			],
+		];
 	}
 
 	/**
@@ -308,13 +308,13 @@ class Settings extends \AyeCode\SettingsFramework\Settings_Framework {
 	 * @return array ID => title.
 	 */
 	private function get_page_options() {
-		$options = array( '' => __( 'Select a page', 'ayecode-connect' ) );
+		$options = [ '' => __( 'Select a page', 'ayecode-connect' ) ];
 
 		$pages = get_pages(
-			array(
-				'post_status' => array( 'publish', 'private', 'draft' ),
+			[
+				'post_status' => [ 'publish', 'private', 'draft' ],
 				'sort_column' => 'post_title',
-			)
+			]
 		);
 
 		foreach ( (array) $pages as $page ) {
@@ -359,7 +359,7 @@ class Settings extends \AyeCode\SettingsFramework\Settings_Framework {
 				break;
 
 			default:
-				wp_send_json_error( array( 'message' => __( 'Unknown action.', 'ayecode-connect' ) ) );
+				wp_send_json_error( [ 'message' => __( 'Unknown action.', 'ayecode-connect' ) ] );
 		}
 	}
 
@@ -371,12 +371,12 @@ class Settings extends \AyeCode\SettingsFramework\Settings_Framework {
 	 */
 	private function get_request_data( $post_data ) {
 		if ( empty( $post_data['data'] ) ) {
-			return array();
+			return [];
 		}
 
 		$data = json_decode( wp_unslash( $post_data['data'] ), true );
 
-		return is_array( $data ) ? $data : array();
+		return is_array( $data ) ? $data : [];
 	}
 
 	/**
@@ -390,7 +390,7 @@ class Settings extends \AyeCode\SettingsFramework\Settings_Framework {
 		$row    = $row_id ? TemplateManager::resolve_row_id( $row_id ) : false;
 
 		if ( ! $row ) {
-			wp_send_json_error( array( 'message' => __( 'Template not found.', 'ayecode-connect' ) ) );
+			wp_send_json_error( [ 'message' => __( 'Template not found.', 'ayecode-connect' ) ] );
 		}
 
 		return $row;
@@ -415,10 +415,10 @@ class Settings extends \AyeCode\SettingsFramework\Settings_Framework {
 		}
 
 		$response = TemplateManager::instance()->get_templates_for_display(
-			array(
+			[
 				'status'  => $status,
 				'product' => $product,
-			)
+			]
 		);
 
 		wp_send_json_success( $response );
@@ -445,7 +445,7 @@ class Settings extends \AyeCode\SettingsFramework\Settings_Framework {
 		$base     = $group ? $registry->get_template( $product, $base_key ) : false;
 
 		if ( ! $group || ! $base || empty( $group['variants']['bases'][ $base_key ] ) || empty( $group['variants']['post_types'][ $post_type ] ) ) {
-			wp_send_json_error( array( 'message' => __( 'Choose a template and a post type.', 'ayecode-connect' ) ) );
+			wp_send_json_error( [ 'message' => __( 'Choose a template and a post type.', 'ayecode-connect' ) ] );
 		}
 
 		if ( empty( $name ) ) {
@@ -461,7 +461,7 @@ class Settings extends \AyeCode\SettingsFramework\Settings_Framework {
 		}
 
 		if ( is_wp_error( $post_id ) ) {
-			wp_send_json_error( array( 'message' => $post_id->get_error_message() ) );
+			wp_send_json_error( [ 'message' => $post_id->get_error_message() ] );
 		}
 
 		/**
@@ -481,7 +481,7 @@ class Settings extends \AyeCode\SettingsFramework\Settings_Framework {
 
 		$registry->clear_cache();
 
-		wp_send_json_success( array( 'message' => __( 'Template created.', 'ayecode-connect' ) ) );
+		wp_send_json_success( [ 'message' => __( 'Template created.', 'ayecode-connect' ) ] );
 	}
 
 	/**
@@ -498,13 +498,13 @@ class Settings extends \AyeCode\SettingsFramework\Settings_Framework {
 		$content = $source ? $source->post_content : State::get_default_content( 0, '', $base );
 
 		$post_id = wp_insert_post(
-			array(
+			[
 				'post_type'      => 'page',
 				'post_status'    => 'publish',
 				'post_title'     => $name,
 				'post_content'   => $content,
 				'comment_status' => 'closed',
-			),
+			],
 			true
 		);
 
@@ -514,7 +514,7 @@ class Settings extends \AyeCode\SettingsFramework\Settings_Framework {
 
 		// Builders store the design in meta, so carry it across too.
 		if ( $source ) {
-			$skip = array( '_edit_lock', '_edit_last', '_wp_old_slug', State::META_DEFAULT_HASH, '_ayecode_template_key' );
+			$skip = [ '_edit_lock', '_edit_last', '_wp_old_slug', State::META_DEFAULT_HASH, '_ayecode_template_key' ];
 
 			foreach ( (array) get_post_meta( $source->ID ) as $meta_key => $values ) {
 				if ( in_array( $meta_key, $skip, true ) ) {
@@ -568,13 +568,13 @@ class Settings extends \AyeCode\SettingsFramework\Settings_Framework {
 		$current_id    = $template_data['post_id'];
 		$new_id        = isset( $data['assign_page_id'] ) ? absint( $data['assign_page_id'] ) : $current_id;
 		$slug          = isset( $data['page_slug'] ) ? sanitize_title( $data['page_slug'] ) : '';
-		$messages      = array();
+		$messages      = [];
 
 		if ( $new_id && $new_id !== $current_id ) {
 			$page = get_post( $new_id );
 
 			if ( ! $page || 'page' !== $page->post_type ) {
-				wp_send_json_error( array( 'message' => __( 'Please choose a valid page.', 'ayecode-connect' ) ) );
+				wp_send_json_error( [ 'message' => __( 'Please choose a valid page.', 'ayecode-connect' ) ] );
 			}
 
 			/**
@@ -599,15 +599,15 @@ class Settings extends \AyeCode\SettingsFramework\Settings_Framework {
 
 			if ( $page && $page->post_name !== $slug ) {
 				$result = wp_update_post(
-					array(
+					[
 						'ID'        => $current_id,
 						'post_name' => $slug,
-					),
+					],
 					true
 				);
 
 				if ( is_wp_error( $result ) ) {
-					wp_send_json_error( array( 'message' => $result->get_error_message() ) );
+					wp_send_json_error( [ 'message' => $result->get_error_message() ] );
 				}
 
 				$messages[] = __( 'Slug updated.', 'ayecode-connect' );
@@ -617,9 +617,9 @@ class Settings extends \AyeCode\SettingsFramework\Settings_Framework {
 		Registry::instance()->clear_cache();
 
 		wp_send_json_success(
-			array(
+			[
 				'message' => $messages ? implode( ' ', $messages ) : __( 'No changes made.', 'ayecode-connect' ),
-			)
+			]
 		);
 	}
 
@@ -637,7 +637,7 @@ class Settings extends \AyeCode\SettingsFramework\Settings_Framework {
 		$template_data = $row['data'];
 
 		if ( empty( $template_data['is_override'] ) ) {
-			wp_send_json_error( array( 'message' => __( 'Core templates cannot be deleted. Restore it to default instead.', 'ayecode-connect' ) ) );
+			wp_send_json_error( [ 'message' => __( 'Core templates cannot be deleted. Restore it to default instead.', 'ayecode-connect' ) ] );
 		}
 
 		$environment = Environment::get();
@@ -650,7 +650,7 @@ class Settings extends \AyeCode\SettingsFramework\Settings_Framework {
 		}
 
 		if ( ! $deleted ) {
-			wp_send_json_error( array( 'message' => __( 'Failed to delete template.', 'ayecode-connect' ) ) );
+			wp_send_json_error( [ 'message' => __( 'Failed to delete template.', 'ayecode-connect' ) ] );
 		}
 
 		/**
@@ -668,7 +668,7 @@ class Settings extends \AyeCode\SettingsFramework\Settings_Framework {
 
 		Registry::instance()->clear_cache();
 
-		wp_send_json_success( array( 'message' => __( 'Template deleted.', 'ayecode-connect' ) ) );
+		wp_send_json_success( [ 'message' => __( 'Template deleted.', 'ayecode-connect' ) ] );
 	}
 
 	/**
@@ -683,10 +683,10 @@ class Settings extends \AyeCode\SettingsFramework\Settings_Framework {
 		$result = Helpers::restore_template( $row['data']['post_id'], $row['key'], $row['data'] );
 
 		if ( is_wp_error( $result ) ) {
-			wp_send_json_error( array( 'message' => $result->get_error_message() ) );
+			wp_send_json_error( [ 'message' => $result->get_error_message() ] );
 		}
 
-		wp_send_json_success( array( 'message' => __( 'Template restored to default.', 'ayecode-connect' ) ) );
+		wp_send_json_success( [ 'message' => __( 'Template restored to default.', 'ayecode-connect' ) ] );
 	}
 
 	/**
@@ -701,9 +701,9 @@ class Settings extends \AyeCode\SettingsFramework\Settings_Framework {
 		$result = Helpers::recreate_template( $row['key'], $row['data'], $row['product'] );
 
 		if ( is_wp_error( $result ) ) {
-			wp_send_json_error( array( 'message' => $result->get_error_message() ) );
+			wp_send_json_error( [ 'message' => $result->get_error_message() ] );
 		}
 
-		wp_send_json_success( array( 'message' => __( 'Page recreated.', 'ayecode-connect' ) ) );
+		wp_send_json_success( [ 'message' => __( 'Page recreated.', 'ayecode-connect' ) ] );
 	}
 }

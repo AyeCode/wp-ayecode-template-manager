@@ -76,12 +76,12 @@ class TemplateManager {
 			return false;
 		}
 
-		return array(
+		return [
 			'product' => $product_slug,
 			'key'     => $template_key,
 			'data'    => $template,
 			'group'   => $group,
-		);
+		];
 	}
 
 	/**
@@ -90,24 +90,24 @@ class TemplateManager {
 	 * @param array $args Query arguments: 'status' (all|customized|attention) and 'product'.
 	 * @return array Templates data with items and counts.
 	 */
-	public function get_templates_for_display( $args = array() ) {
+	public function get_templates_for_display( $args = [] ) {
 		$args = wp_parse_args(
 			$args,
-			array(
+			[
 				'status'  => 'all',
 				'product' => '',
-			)
+			]
 		);
 
 		$registry    = Registry::instance();
 		$environment = Environment::get();
 
-		$items  = array();
-		$counts = array(
+		$items  = [];
+		$counts = [
 			'all'        => 0,
 			'customized' => 0,
 			'attention'  => 0,
-		);
+		];
 
 		foreach ( $registry->get_registered_templates() as $product_slug => $product_data ) {
 			if ( ! empty( $args['product'] ) && $args['product'] !== $product_slug ) {
@@ -137,10 +137,10 @@ class TemplateManager {
 			}
 		}
 
-		return array(
+		return [
 			'items'  => $items,
 			'counts' => $counts,
-		);
+		];
 	}
 
 	/**
@@ -164,11 +164,11 @@ class TemplateManager {
 		$source   = Router::get_source( $post_id, $template_data, $environment, $override );
 		$edit_url = State::STATE_MISSING === $state ? '' : Router::get_edit_url( $post_id, $template_data, $environment, $override );
 
-		$page_published = $post && in_array( $post->post_status, array( 'publish', 'private' ), true );
+		$page_published = $post && in_array( $post->post_status, [ 'publish', 'private' ], true );
 		$view_url       = $is_page && $page_published ? get_permalink( $post_id ) : '';
-		$attention      = in_array( $state, array( State::STATE_MISSING, State::STATE_DRAFT ), true ) || ! empty( $override );
+		$attention      = in_array( $state, [ State::STATE_MISSING, State::STATE_DRAFT ], true ) || ! empty( $override );
 
-		return array(
+		return [
 			'id'             => self::make_row_id( $product_slug, $template_key ),
 			'template_key'   => $template_key,
 			'product_slug'   => $product_slug,
@@ -196,12 +196,12 @@ class TemplateManager {
 			'can_configure'  => ! $uses_fse || $is_page,
 			'fse_slug'       => $template_data['fse_slug'],
 			'post_type'      => $template_data['post_type'],
-			'override'       => $override ? array(
+			'override'       => $override ? [
 				'builder' => $override['builder'],
 				'label'   => $override['label'],
 				'id'      => $override['id'],
-			) : null,
-		);
+			] : null,
+		];
 	}
 
 	/**
@@ -305,12 +305,12 @@ class TemplateManager {
 	 */
 	private function render_state( $state ) {
 		$labels  = State::labels();
-		$classes = array(
+		$classes = [
 			State::STATE_DEFAULT    => 'text-bg-light border',
 			State::STATE_CUSTOMIZED => 'text-bg-primary',
 			State::STATE_MISSING    => 'text-bg-danger',
 			State::STATE_DRAFT      => 'text-bg-warning',
-		);
+		];
 
 		$label = isset( $labels[ $state ] ) ? $labels[ $state ] : ucfirst( $state );
 		$class = isset( $classes[ $state ] ) ? $classes[ $state ] : 'text-bg-secondary';

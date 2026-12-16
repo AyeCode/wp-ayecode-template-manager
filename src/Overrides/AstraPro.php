@@ -47,10 +47,10 @@ class AstraPro extends PostTypeProvider {
 		}
 
 		$display  = get_post_meta( $template_id, 'ast-advanced-hook-location', true );
-		$rules    = isset( $display['rule'] ) ? $display['rule'] : array();
+		$rules    = isset( $display['rule'] ) ? $display['rule'] : [];
 		$covering = 'archive' === $location
-			? array( 'basic-global', 'basic-archives', $post_type . '|all|archive' )
-			: array( 'basic-global', 'basic-singulars', $post_type . '|all' );
+			? [ 'basic-global', 'basic-archives', $post_type . '|all|archive' ]
+			: [ 'basic-global', 'basic-singulars', $post_type . '|all' ];
 
 		return $this->has_rule( $rules, $covering );
 	}

@@ -45,21 +45,21 @@ class Helpers {
 		}
 
 		// Validate config
-		if ( empty( $config['type'] ) || ! in_array( $config['type'], array( 'page', 'layout' ), true ) ) {
+		if ( empty( $config['type'] ) || ! in_array( $config['type'], [ 'page', 'layout' ], true ) ) {
 			return false;
 		}
 
 		// Get page_args
-		$page_args = ! empty( $config['page_args'] ) ? $config['page_args'] : array();
+		$page_args = ! empty( $config['page_args'] ) ? $config['page_args'] : [];
 
 		// Set defaults
-		$defaults = array(
+		$defaults = [
 			'post_title'     => ! empty( $config['title'] ) ? $config['title'] : ucwords( str_replace( '_', ' ', $template_key ) ),
 			'post_content'   => '',
 			'post_status'    => 'publish',
 			'post_type'      => 'page',
 			'comment_status' => 'closed',
-		);
+		];
 
 		$page_args = wp_parse_args( $page_args, $defaults );
 
@@ -113,14 +113,14 @@ class Helpers {
 	 */
 	public static function get_template_id_by_key( $template_key ) {
 		$query = new \WP_Query(
-			array(
+			[
 				'post_type'      => 'page',
 				'post_status'    => 'any',
 				'posts_per_page' => 1,
 				'meta_key'       => '_ayecode_template_key', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
 				'meta_value'     => $template_key, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
 				'fields'         => 'ids',
-			)
+			]
 		);
 
 		if ( ! empty( $query->posts ) ) {
@@ -165,7 +165,7 @@ class Helpers {
 		$environment = Environment::get();
 		$registered  = Registry::instance()->find_by_post_id( $post_id );
 
-		return Router::get_edit_url( $post_id, $registered ? $registered['data'] : array(), $environment );
+		return Router::get_edit_url( $post_id, $registered ? $registered['data'] : [], $environment );
 	}
 
 	/**
@@ -260,10 +260,10 @@ class Helpers {
 			}
 
 			$result = wp_update_post(
-				array(
+				[
 					'ID'           => $post_id,
 					'post_content' => $default_content,
-				),
+				],
 				true
 			);
 
@@ -273,7 +273,7 @@ class Helpers {
 
 			// Page builders keep their own copy of the design in post meta. Clear
 			// the flags so the page opens in the block editor with the default.
-			foreach ( array( '_elementor_edit_mode', '_elementor_data', '_et_pb_use_builder', '_fl_builder_enabled', '_bricks_page_content_2', 'brizy_enabled', 'tcb_editor_enabled', '_breakdance_data', '_wpb_vc_js_status' ) as $meta_key ) {
+			foreach ( [ '_elementor_edit_mode', '_elementor_data', '_et_pb_use_builder', '_fl_builder_enabled', '_bricks_page_content_2', 'brizy_enabled', 'tcb_editor_enabled', '_breakdance_data', '_wpb_vc_js_status' ] as $meta_key ) {
 				delete_post_meta( $post_id, $meta_key );
 			}
 
@@ -343,13 +343,13 @@ class Helpers {
 		$default_content = State::get_default_content( 0, $template_key, $template_data );
 
 		$post_id = wp_insert_post(
-			array(
+			[
 				'post_type'      => 'page',
 				'post_status'    => 'publish',
 				'post_title'     => wp_strip_all_tags( $template_data['title'] ),
 				'post_content'   => $default_content,
 				'comment_status' => 'closed',
-			),
+			],
 			true
 		);
 
@@ -384,13 +384,13 @@ class Helpers {
 	 */
 	public static function get_templates_by_product( $product ) {
 		$query = new \WP_Query(
-			array(
+			[
 				'post_type'      => 'page',
 				'post_status'    => 'any',
 				'posts_per_page' => -1,
 				'meta_key'       => '_ayecode_template_product', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
 				'meta_value'     => $product, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
-			)
+			]
 		);
 
 		return $query->posts;

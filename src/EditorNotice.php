@@ -42,8 +42,8 @@ class EditorNotice {
 	 * Constructor.
 	 */
 	private function __construct() {
-		add_action( 'enqueue_block_editor_assets', array( $this, 'enqueue_block_editor_notice' ) );
-		add_action( 'admin_notices', array( $this, 'render_classic_notice' ) );
+		add_action( 'enqueue_block_editor_assets', [ $this, 'enqueue_block_editor_notice' ] );
+		add_action( 'admin_notices', [ $this, 'render_classic_notice' ] );
 	}
 
 	/**
@@ -66,7 +66,7 @@ class EditorNotice {
 		$template_data = $registered['data'];
 		$environment   = Environment::get();
 		$groups        = Registry::instance()->get_registered_templates();
-		$group_data    = isset( $groups[ $registered['product'] ] ) ? $groups[ $registered['product'] ] : array();
+		$group_data    = isset( $groups[ $registered['product'] ] ) ? $groups[ $registered['product'] ] : [];
 		$override      = Overrides\Manager::find_for_template( $template_data, $group_data, $environment );
 
 		if ( ! empty( $override ) ) {
@@ -94,11 +94,11 @@ class EditorNotice {
 			return null;
 		}
 
-		return array(
+		return [
 			'message' => (string) $notice['message'],
 			'url'     => ! empty( $notice['url'] ) ? (string) $notice['url'] : '',
 			'label'   => ! empty( $notice['label'] ) ? (string) $notice['label'] : '',
-		);
+		];
 	}
 
 	/**
@@ -111,7 +111,7 @@ class EditorNotice {
 		$builder = Router::get_builder_label( $override['builder'] );
 		$title   = ! empty( $override['title'] ) ? $override['title'] : $override['label'];
 
-		return array(
+		return [
 			'message' => sprintf(
 				/* translators: 1: theme builder name, 2: theme builder template title */
 				__( 'This page is not used. The %1$s template "%2$s" controls this layout, so changes made here will not show on your site.', 'ayecode-connect' ),
@@ -121,7 +121,7 @@ class EditorNotice {
 			'url'     => ! empty( $override['edit_url'] ) ? $override['edit_url'] : '',
 			/* translators: %s: theme builder name */
 			'label'   => sprintf( __( 'Edit in %s', 'ayecode-connect' ), $builder ),
-		);
+		];
 	}
 
 	/**
@@ -157,11 +157,11 @@ class EditorNotice {
 		// The Site Editor is closed to users who cannot edit the theme, so they get the explanation only.
 		$can_edit = current_user_can( 'edit_theme_options' );
 
-		return array(
+		return [
 			'message' => $message,
 			'url'     => $can_edit ? Fse::get_edit_url( $template_data['fse_slug'], $template_data['fse_type'] ) : '',
 			'label'   => $is_part ? __( 'Edit template part', 'ayecode-connect' ) : __( 'Edit template', 'ayecode-connect' ),
-		);
+		];
 	}
 
 	/**
@@ -192,22 +192,22 @@ class EditorNotice {
 			return;
 		}
 
-		$options = array(
+		$options = [
 			'id'            => self::SCRIPT_HANDLE,
 			// The page stays inert, so the notice stays too.
 			'isDismissible' => false,
-		);
+		];
 
 		if ( $notice['url'] && $notice['label'] ) {
-			$options['actions'] = array(
-				array(
+			$options['actions'] = [
+				[
 					'label' => $notice['label'],
 					'url'   => esc_url_raw( $notice['url'] ),
-				),
-			);
+				],
+			];
 		}
 
-		wp_register_script( self::SCRIPT_HANDLE, false, array( 'wp-data', 'wp-notices', 'wp-dom-ready' ), '1', true );
+		wp_register_script( self::SCRIPT_HANDLE, false, [ 'wp-data', 'wp-notices', 'wp-dom-ready' ], '1', true );
 		wp_enqueue_script( self::SCRIPT_HANDLE );
 		wp_add_inline_script(
 			self::SCRIPT_HANDLE,

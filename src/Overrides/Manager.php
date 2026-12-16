@@ -20,7 +20,7 @@ class Manager {
 	 *
 	 * @var array
 	 */
-	private static $cache = array();
+	private static $cache = [];
 
 	/**
 	 * Get the available providers for the environment.
@@ -29,7 +29,7 @@ class Manager {
 	 * @return Provider[]
 	 */
 	public static function get_providers( $environment ) {
-		$providers = array(
+		$providers = [
 			new ElementorPro(),
 			new Divi(),
 			new AstraPro(),
@@ -38,7 +38,7 @@ class Manager {
 			new BeaverThemer(),
 			new Bricks(),
 			new Oxygen(),
-		);
+		];
 
 		/**
 		 * Filter the theme builder override providers.
@@ -48,7 +48,7 @@ class Manager {
 		 */
 		$providers = apply_filters( 'ayecode_template_override_providers', $providers, $environment );
 
-		$available = array();
+		$available = [];
 		foreach ( $providers as $provider ) {
 			if ( $provider instanceof Provider && $provider->is_available( $environment ) ) {
 				$available[] = $provider;
@@ -67,7 +67,7 @@ class Manager {
 	 * @return array|null
 	 */
 	public static function find( $post_type, $location, $environment ) {
-		if ( empty( $post_type ) || ! in_array( $location, array( 'single', 'archive' ), true ) ) {
+		if ( empty( $post_type ) || ! in_array( $location, [ 'single', 'archive' ], true ) ) {
 			return null;
 		}
 
@@ -113,7 +113,7 @@ class Manager {
 			return self::find( $template_data['post_type'], $template_data['location'], $environment );
 		}
 
-		$post_types = ! empty( $group_data['variants']['post_types'] ) ? $group_data['variants']['post_types'] : array();
+		$post_types = ! empty( $group_data['variants']['post_types'] ) ? $group_data['variants']['post_types'] : [];
 
 		foreach ( $post_types as $post_type => $label ) {
 			$found = self::find( $post_type, $template_data['location'], $environment );
@@ -133,6 +133,6 @@ class Manager {
 	 * Clear the per-request cache.
 	 */
 	public static function clear_cache() {
-		self::$cache = array();
+		self::$cache = [];
 	}
 }

@@ -44,8 +44,8 @@ class KadencePro extends PostTypeProvider {
 
 		// Stored as a JSON list of objects, each with a "rule" such as "singular|gd_place".
 		$conditions = json_decode( (string) get_post_meta( $template_id, '_kad_element_show_conditionals', true ), true );
-		$rules      = is_array( $conditions ) ? wp_list_pluck( $conditions, 'rule' ) : array();
+		$rules      = is_array( $conditions ) ? wp_list_pluck( $conditions, 'rule' ) : [];
 
-		return $this->has_rule( $rules, array( 'general|site', 'general|singular', 'singular|' . $post_type ) );
+		return $this->has_rule( $rules, [ 'general|site', 'general|singular', 'singular|' . $post_type ] );
 	}
 }

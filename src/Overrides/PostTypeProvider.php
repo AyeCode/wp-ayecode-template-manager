@@ -49,24 +49,24 @@ abstract class PostTypeProvider implements Provider {
 	 */
 	public function find( $post_type, $location ) {
 		$templates = get_posts(
-			array(
+			[
 				'post_type'      => $this->get_template_post_type(),
 				'post_status'    => 'publish',
 				'posts_per_page' => 100,
 				'fields'         => 'ids',
 				'no_found_rows'  => true,
-			)
+			]
 		);
 
 		foreach ( $templates as $template_id ) {
 			if ( $this->overrides( $template_id, $post_type, $location ) ) {
-				return array(
+				return [
 					'builder'  => $this->get_slug(),
 					'id'       => $template_id,
 					'title'    => get_the_title( $template_id ),
 					'label'    => sprintf( '%s: %s', $this->get_name(), get_the_title( $template_id ) ),
 					'edit_url' => $this->get_template_edit_url( $template_id ),
-				);
+				];
 			}
 		}
 
@@ -81,10 +81,10 @@ abstract class PostTypeProvider implements Provider {
 	 */
 	protected function get_template_edit_url( $template_id ) {
 		return add_query_arg(
-			array(
+			[
 				'post'   => $template_id,
 				'action' => 'edit',
-			),
+			],
 			admin_url( 'post.php' )
 		);
 	}

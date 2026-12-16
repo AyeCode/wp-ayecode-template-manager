@@ -110,7 +110,7 @@ class Registry {
 		 * @param array $templates   Empty array to be populated by plugins.
 		 * @param array $environment The current environment configuration.
 		 */
-		$templates = apply_filters( 'ayecode_register_templates', array(), $environment );
+		$templates = apply_filters( 'ayecode_register_templates', [], $environment );
 
 		// Validate and sanitize
 		$templates = $this->validate_templates( $templates );
@@ -126,10 +126,10 @@ class Registry {
 	 */
 	private function validate_templates( $templates ) {
 		if ( ! is_array( $templates ) ) {
-			return array();
+			return [];
 		}
 
-		$validated = array();
+		$validated = [];
 
 		foreach ( $templates as $product_slug => $product_data ) {
 			if ( ! is_array( $product_data ) || empty( $product_data['items'] ) ) {
@@ -139,12 +139,12 @@ class Registry {
 			$product_slug = sanitize_key( $product_slug );
 
 			// Validate product-level data
-			$validated[ $product_slug ] = array(
+			$validated[ $product_slug ] = [
 				'group_label' => ! empty( $product_data['group_label'] ) ? $product_data['group_label'] : ucfirst( $product_slug ),
 				'group_icon'  => ! empty( $product_data['group_icon'] ) ? $product_data['group_icon'] : 'fa-solid fa-layer-group',
-				'variants'    => $this->validate_variants( ! empty( $product_data['variants'] ) ? $product_data['variants'] : array() ),
-				'items'       => array(),
-			);
+				'variants'    => $this->validate_variants( ! empty( $product_data['variants'] ) ? $product_data['variants'] : [] ),
+				'items'       => [],
+			];
 
 			// Validate each template item
 			foreach ( $product_data['items'] as $template_key => $template_data ) {
@@ -163,12 +163,12 @@ class Registry {
 				}
 
 				$location = ! empty( $template_data['location'] ) ? sanitize_key( $template_data['location'] ) : '';
-				if ( ! in_array( $location, array( 'single', 'archive' ), true ) ) {
+				if ( ! in_array( $location, [ 'single', 'archive' ], true ) ) {
 					$location = '';
 				}
 
-				$validated[ $product_slug ]['items'][ $template_key ] = array(
-					'title'       => ! empty( $template_data['title'] ) ? $template_data['title'] : ucwords( str_replace( array( '_', '-' ), ' ', $template_key ) ),
+				$validated[ $product_slug ]['items'][ $template_key ] = [
+					'title'       => ! empty( $template_data['title'] ) ? $template_data['title'] : ucwords( str_replace( [ '_', '-' ], ' ', $template_key ) ),
 					'description' => ! empty( $template_data['description'] ) ? $template_data['description'] : '',
 					'post_id'     => $post_id,
 					'fse_slug'    => $fse_slug,
@@ -184,7 +184,7 @@ class Registry {
 					'expected'    => $expected,
 					'page_key'    => ! empty( $template_data['page_key'] ) ? (string) $template_data['page_key'] : '',
 					'product'     => $product_slug,
-				);
+				];
 			}
 
 			// Remove products with no valid items
@@ -203,16 +203,16 @@ class Registry {
 	 * @return array
 	 */
 	private function validate_variants( $variants ) {
-		$clean = array(
-			'bases'      => array(),
-			'post_types' => array(),
-		);
+		$clean = [
+			'bases'      => [],
+			'post_types' => [],
+		];
 
 		if ( ! is_array( $variants ) ) {
 			return $clean;
 		}
 
-		foreach ( array( 'bases', 'post_types' ) as $list ) {
+		foreach ( [ 'bases', 'post_types' ] as $list ) {
 			if ( empty( $variants[ $list ] ) || ! is_array( $variants[ $list ] ) ) {
 				continue;
 			}
@@ -274,11 +274,11 @@ class Registry {
 		foreach ( $this->get_registered_templates() as $product_slug => $product_data ) {
 			foreach ( $product_data['items'] as $template_key => $template_data ) {
 				if ( $template_data['post_id'] === $post_id ) {
-					return array(
+					return [
 						'product' => $product_slug,
 						'key'     => $template_key,
 						'data'    => $template_data,
-					);
+					];
 				}
 			}
 		}

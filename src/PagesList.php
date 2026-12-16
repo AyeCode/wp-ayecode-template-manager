@@ -49,11 +49,11 @@ class PagesList {
 	 * Constructor.
 	 */
 	private function __construct() {
-		add_action( 'pre_get_posts', array( $this, 'filter_pages_query' ) );
-		add_filter( 'wp_count_posts', array( $this, 'filter_page_counts' ), 10, 2 );
-		add_filter( 'views_edit-page', array( $this, 'add_templates_view' ) );
-		add_filter( 'display_post_states', array( $this, 'add_post_state' ), 10, 2 );
-		add_filter( 'page_row_actions', array( $this, 'add_row_action' ), 10, 2 );
+		add_action( 'pre_get_posts', [ $this, 'filter_pages_query' ] );
+		add_filter( 'wp_count_posts', [ $this, 'filter_page_counts' ], 10, 2 );
+		add_filter( 'views_edit-page', [ $this, 'add_templates_view' ] );
+		add_filter( 'display_post_states', [ $this, 'add_post_state' ], 10, 2 );
+		add_filter( 'page_row_actions', [ $this, 'add_row_action' ], 10, 2 );
 	}
 
 	/**
@@ -104,7 +104,7 @@ class PagesList {
 			return $this->managed;
 		}
 
-		$this->managed = array();
+		$this->managed = [];
 
 		foreach ( Registry::instance()->get_registered_templates() as $product_slug => $product_data ) {
 			foreach ( $product_data['items'] as $template_key => $template_data ) {
@@ -114,12 +114,12 @@ class PagesList {
 					continue;
 				}
 
-				$this->managed[ $post_id ] = array(
+				$this->managed[ $post_id ] = [
 					'label'   => $product_data['group_label'] . ': ' . $template_data['title'],
 					'type'    => $template_data['type'],
 					'product' => $product_slug,
 					'key'     => $template_key,
-				);
+				];
 			}
 		}
 
@@ -132,7 +132,7 @@ class PagesList {
 	 * @return int[]
 	 */
 	private function get_layout_page_ids() {
-		$ids = array();
+		$ids = [];
 
 		foreach ( $this->get_managed_pages() as $post_id => $info ) {
 			if ( 'layout' === $info['type'] ) {
@@ -158,7 +158,7 @@ class PagesList {
 			$ids = array_map( 'intval', array_keys( $this->get_managed_pages() ) );
 
 			// An empty post__in is ignored by WP_Query, which would list everything.
-			$query->set( 'post__in', $ids ? $ids : array( 0 ) );
+			$query->set( 'post__in', $ids ? $ids : [ 0 ] );
 
 			return;
 		}
@@ -240,10 +240,10 @@ class PagesList {
 		}
 
 		$url = add_query_arg(
-			array(
+			[
 				'post_type'     => 'page',
 				self::QUERY_VAR => '1',
-			),
+			],
 			admin_url( 'edit.php' )
 		);
 

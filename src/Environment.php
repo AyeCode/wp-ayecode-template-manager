@@ -46,7 +46,7 @@ class Environment {
 	 * @return array Environment configuration.
 	 */
 	private static function detect() {
-		$environment = array(
+		$environment = [
 			// Theme detection
 			'block_theme'      => self::is_block_theme(),
 			'classic_theme'    => ! self::is_block_theme(),
@@ -70,7 +70,7 @@ class Environment {
 			'kadence_pro'      => defined( 'KTP_VERSION' ),
 			'gp_premium'       => defined( 'GP_PREMIUM_VERSION' ),
 			'beaver_themer'    => defined( 'FL_THEME_BUILDER_VERSION' ),
-		);
+		];
 
 		/**
 		 * Filter the detected environment.
@@ -208,9 +208,9 @@ class Environment {
 	 */
 	public static function get_active_builders() {
 		$environment = self::get();
-		$builders    = array();
+		$builders    = [];
 
-		$builder_keys = array(
+		$builder_keys = [
 			'gutenberg',
 			'elementor',
 			'elementor_pro',
@@ -223,7 +223,7 @@ class Environment {
 			'breakdance',
 			'siteorigin',
 			'bricks',
-		);
+		];
 
 		foreach ( $builder_keys as $key ) {
 			if ( ! empty( $environment[ $key ] ) ) {
