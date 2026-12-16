@@ -1,0 +1,52 @@
+# ---------------------------------------------------------------------------
+# What stays in the repo but never reaches the customer.
+#
+# GitHub builds release zips with `git archive`, which honours export-ignore.
+# Anything listed here is tracked in git and stripped from the download.
+#
+# IMPORTANT: directories must be written `dir/**`, not `/dir/`.
+# Unlike .gitignore, a trailing slash in .gitattributes matches NOTHING, and it
+# fails silently: no error, no warning, the directory just ships. Verify with:
+#
+#   git ls-files -co --exclude-standard | git check-attr --stdin export-ignore
+#
+# Deliberately NOT listed (these must ship): readme.txt, license.txt,
+# languages/, templates/, assets/, src/ and the main plugin file.
+# ---------------------------------------------------------------------------
+
+# Repo plumbing
+.gitattributes export-ignore
+.gitignore export-ignore
+.editorconfig export-ignore
+.scrutinizer.yml export-ignore
+
+# Dependency manifests
+composer.json export-ignore
+composer.lock export-ignore
+package.json export-ignore
+package-lock.json export-ignore
+
+# Tooling config
+phpcs.xml.dist export-ignore
+phpunit.xml export-ignore
+phpunit.xml.dist export-ignore
+
+# Developer-facing docs: the customer gets readme.txt, not these
+README.md export-ignore
+CONTRIBUTING.md export-ignore
+CLAUDE.md export-ignore
+docs/** export-ignore
+
+# AI scaffolding and IDE config
+.build/** export-ignore
+.ai-build-context/** export-ignore
+.aiassistant/** export-ignore
+.claude/** export-ignore
+.idea/** export-ignore
+.vscode/** export-ignore
+
+# CI, tests, org assets
+.github/** export-ignore
+.wordpress-org/** export-ignore
+tests/** export-ignore
+bin/** export-ignore

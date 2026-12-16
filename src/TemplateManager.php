@@ -192,6 +192,7 @@ class TemplateManager {
 			'uses_page'      => ! $uses_fse || $is_page,
 			'is_override'    => ! empty( $template_data['is_override'] ),
 			'is_fse'         => $uses_fse,
+			'can_restore'    => ! $uses_fse || empty( $template_data['is_override'] ),
 			'can_recreate'   => ! $uses_fse || $is_page,
 			'can_configure'  => ! $uses_fse || $is_page,
 			'fse_slug'       => $template_data['fse_slug'],

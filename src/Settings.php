@@ -184,7 +184,7 @@ class Settings extends \AyeCode\SettingsFramework\Settings_Framework {
 						'icon'            => 'fa-solid fa-rotate-left',
 						'ajax_action'     => 'restore_template',
 						'confirm_message' => __( 'Restore this template to its default? Your customizations will be lost.', 'ayecode-connect' ),
-						'show_if'         => "item.state_key === 'customized'",
+						'show_if'         => "item.state_key === 'customized' && item.can_restore",
 					],
 					'recreate' => [
 						'label'           => __( 'Recreate page', 'ayecode-connect' ),
@@ -501,8 +501,8 @@ class Settings extends \AyeCode\SettingsFramework\Settings_Framework {
 			[
 				'post_type'      => 'page',
 				'post_status'    => 'publish',
-				'post_title'     => $name,
-				'post_content'   => $content,
+				'post_title'     => wp_slash( $name ),
+				'post_content'   => wp_slash( $content ), // Saving strips one level of slashes, which block attributes rely on.
 				'comment_status' => 'closed',
 			],
 			true
@@ -521,7 +521,8 @@ class Settings extends \AyeCode\SettingsFramework\Settings_Framework {
 					continue;
 				}
 				foreach ( (array) $values as $value ) {
-					add_post_meta( $post_id, $meta_key, maybe_unserialize( $value ) );
+					// Builder JSON is invalid without its backslashes.
+					add_post_meta( $post_id, $meta_key, wp_slash( maybe_unserialize( $value ) ) );
 				}
 			}
 		}
@@ -641,12 +642,17 @@ class Settings extends \AyeCode\SettingsFramework\Settings_Framework {
 		}
 
 		$environment = Environment::get();
-		$is_fse      = ! empty( $environment['block_theme'] ) && ! empty( $template_data['fse_slug'] );
+
+		// A row with its own page can still point at the main block template, which
+		// other post types use. Only a template made for this post type is removed.
+		$own_slug = $template_data['location'] . '-' . $template_data['post_type'];
+		$is_fse   = ! empty( $environment['block_theme'] ) && $template_data['location'] && $template_data['post_type'] && $own_slug === $template_data['fse_slug'];
 
 		if ( $is_fse ) {
 			$deleted = Fse::reset( $template_data['fse_slug'], $template_data['fse_type'] );
 		} else {
-			$deleted = ! empty( $template_data['post_id'] ) ? (bool) wp_delete_post( $template_data['post_id'], true ) : true;
+			// Trashed rather than deleted: the row may point at a page the user assigned themselves.
+			$deleted = empty( $template_data['post_id'] ) || ! get_post( $template_data['post_id'] ) || 'trash' === get_post_status( $template_data['post_id'] ) || wp_trash_post( $template_data['post_id'] );
 		}
 
 		if ( ! $deleted ) {
@@ -658,7 +664,7 @@ class Settings extends \AyeCode\SettingsFramework\Settings_Framework {
 		 *
 		 * Host plugins should clear the setting that pointed at it.
 		 *
-		 * @param int    $post_id       Deleted page ID (0 for block templates).
+		 * @param int    $post_id       ID of the page moved to the trash (0 for block templates).
 		 * @param string $template_key  Template key.
 		 * @param array  $template_data Validated template data.
 		 * @param string $product       Product slug.

@@ -2,7 +2,7 @@
 
 All notable changes to the AyeCode Template Manager will be documented in this file.
 
-## [3.0.5-beta] - TBD
+## [3.0.6-beta] - 2026-12-16
 - Template state is derived (content hash on classic themes, customized block template on block themes); custom post statuses removed - CHANGED
 - Rows answer "what renders this": Site Editor, page builder, or a detected Elementor Pro / Bricks / Divi Theme Builder override - ADDED
 - Missing pages shown with a Recreate action instead of disappearing - ADDED
@@ -13,6 +13,12 @@ All notable changes to the AyeCode Template Manager will be documented in this f
 - Bulk actions and Delete on core templates removed - CHANGED
 - Bricks edit URL corrected to ?bricks=run - FIXED
 - Debug output left in the update handler - FIXED
+- Add Template, Restore and Recreate stripped backslashes, breaking Elementor data and block attributes - FIXED
+- Deleting a per post type template moves its page to the trash instead of deleting it permanently - CHANGED
+- Restore default no longer deletes per post type block templates - FIXED
+- Deleting a per post type page on a block theme no longer resets the main block template - FIXED
+- Minimum WordPress version raised to 6.0 - CHANGED
+- Developer files excluded from release archives - CHANGED
 
 ## [3.0.4-beta] - 2026-04-TBD
 - Fatal error if loaded twice - FIXED

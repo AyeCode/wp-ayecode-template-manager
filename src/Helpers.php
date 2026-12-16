@@ -230,6 +230,14 @@ class Helpers {
 			$template_data = $registered['data'];
 		}
 
+		$environment = Environment::get();
+		$uses_fse    = ! empty( $environment['block_theme'] ) && ! empty( $template_data['fse_slug'] );
+
+		// A per post type block template has no file to fall back to, so a reset would delete it.
+		if ( $uses_fse && ! empty( $template_data['is_override'] ) ) {
+			return new \WP_Error( 'ayecode_template_no_default', __( 'This template has no default to restore. Delete it to go back to the main template.', 'ayecode-connect' ) );
+		}
+
 		/**
 		 * Action fired before restoring a template.
 		 *
@@ -239,9 +247,7 @@ class Helpers {
 		 */
 		do_action( 'ayecode_before_restore_template', $post_id, $template_key, $template_data );
 
-		$environment = Environment::get();
-
-		if ( ! empty( $environment['block_theme'] ) && ! empty( $template_data['fse_slug'] ) ) {
+		if ( $uses_fse ) {
 			$reset = Fse::reset( $template_data['fse_slug'], $template_data['fse_type'] );
 
 			if ( ! $reset ) {
@@ -262,7 +268,7 @@ class Helpers {
 			$result = wp_update_post(
 				[
 					'ID'           => $post_id,
-					'post_content' => $default_content,
+					'post_content' => wp_slash( $default_content ),
 				],
 				true
 			);
@@ -346,8 +352,8 @@ class Helpers {
 			[
 				'post_type'      => 'page',
 				'post_status'    => 'publish',
-				'post_title'     => wp_strip_all_tags( $template_data['title'] ),
-				'post_content'   => $default_content,
+				'post_title'     => wp_slash( wp_strip_all_tags( $template_data['title'] ) ),
+				'post_content'   => wp_slash( $default_content ),
 				'comment_status' => 'closed',
 			],
 			true

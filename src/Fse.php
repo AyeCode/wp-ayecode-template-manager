@@ -149,8 +149,8 @@ class Fse {
 			[
 				'post_type'    => $type,
 				'post_name'    => $slug,
-				'post_title'   => $title,
-				'post_content' => $content,
+				'post_title'   => wp_slash( $title ),
+				'post_content' => wp_slash( $content ),
 				'post_status'  => 'publish',
 				'tax_input'    => [
 					'wp_theme' => [ get_stylesheet() ],

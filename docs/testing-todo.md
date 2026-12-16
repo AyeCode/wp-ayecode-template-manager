@@ -29,6 +29,14 @@ Also for each: a template applied to one category or one listing only must not b
 - [ ] **Elementor Pro**: Theme Builder single and archive templates. Not installed on the dev site.
 - [ ] **Bricks** and **Divi**: confirm the override wording and button in the editor notice for each.
 
+### Known detection bugs to fix
+
+These give the wrong label and the wrong Edit link. Nothing is lost or overwritten.
+
+- [ ] **Elementor Pro** and **Divi**: a template for one category (`include/archive/gd_placecategory/12`, `archive:taxonomy:gd_placecategory:term:id:12`) is reported as replacing the whole archive.
+- [ ] **Elementor Pro** and **Bricks**: exclude conditions are ignored, so "all singular except Places" is still reported as overriding Places.
+- [ ] **Bricks**: a page designed in Bricks reports as Default, because the design is in post meta and only the page content is hashed. Restore is therefore never offered. Breakdance stores its design the same way and needs checking.
+
 ## Block theme with a builder (decide during builder testing)
 
 On a block theme the package always reports the block template as the design.
@@ -42,3 +50,11 @@ Check what actually renders in these two cases, then decide the rule:
 - [ ] Editor role (no `edit_theme_options`) on a block theme: the notice shows with no button.
 - [ ] Add a Post Content block to the Add Listing block template: the notice on the Add Listing page disappears.
 - [ ] Add Listing page on a block theme: click the button and confirm it opens the Add Listing template.
+
+## GetPaid
+
+GetPaid only registers its pages, it does not implement the other callbacks yet.
+
+- [ ] Untouched pages report as Customized, and Restore fails with "No default content is available". GetPaid needs to answer `ayecode_template_default_content`.
+- [ ] Assigning a different page reports success but saves nothing. GetPaid needs to handle `ayecode_template_assigned`.
+- [ ] Decide what this package should show when a product supplies no default content: hide Restore, and possibly report a neutral state instead of Customized.

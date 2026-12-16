@@ -8,7 +8,7 @@ For each template the screen answers "what renders this and where do I edit it":
 
 - **Block themes**: routes to the Site Editor template. Customized means a saved copy exists; Restore removes it (the same as the Site Editor's own Reset).
 - **Classic themes**: routes to the page in whichever builder built it. Customized means the content differs from the plugin default; Restore rewrites the default.
-- **Theme builders** (Elementor Pro, Bricks, Divi Theme Builder): when a builder template's condition matches the post type, the row says so and Edit opens that template instead.
+- **Theme builders** (Elementor Pro, Bricks, Divi Theme Builder, and experimental support for Astra Site Builder, Kadence Elements, GeneratePress Elements, Beaver Themer and Oxygen): when a builder template's condition matches the post type, the row says so and Edit opens that template instead.
 
 Other features:
 
