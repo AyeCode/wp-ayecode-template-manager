@@ -26,6 +26,20 @@ The package also tidies wp-admin > Pages: layout pages leave the "All" view and 
 - **page**: has a real front end URL (Add Listing, Search). Users manage it in Pages, put it in menus, change its slug.
 - **layout**: a storage container that is never visited directly (Single Layout, Archive Item). Hidden from the "All" view of Pages.
 
+### Layout pages on the front end
+
+Visitors never see a layout page. Its ID is kept in the autoloaded `ayecode_template_layout_pages` option, and on the front end the package leaves it out of `get_pages()` (the Page List block, `wp_list_pages()` and the fallback page menu), the core, Yoast SEO and Rank Math sitemaps, and the main search. A direct visit is a 404 for anyone who cannot edit the page. A page someone added to a classic menu by hand still shows there. REST requests are not filtered, so editor and settings dropdowns still list the pages.
+
+The list is rebuilt from the registry on the next admin request after it is flagged out of date: never on the front end, in REST or in WP-CLI, because host plugins register their templates in the admin only. It is flagged when a page already in it (or created by `Helpers::create_template()`) is saved, trashed, restored or deleted, and after the package's own assign, recreate, restore and override actions. When your plugin changes which page a template points at in any other way (its own settings screen, an installer), tell the package:
+
+```php
+if ( class_exists( '\AyeCode\Templates\LayoutPages' ) ) {
+    \AyeCode\Templates\LayoutPages::mark_stale();
+}
+```
+
+`mark_stale()` is safe from any context, including REST and WP-CLI. Check `class_exists()` first: an older copy of the package may be the one loaded.
+
 ## 1. Register templates
 
 ```php
@@ -170,6 +184,7 @@ Filters:
 - `ayecode_template_edit_url( $url, $post_id, $builder, $template_type )`
 - `ayecode_before_create_template( $page_args, $template_key, $config )`
 - `ayecode_hide_layout_pages( $hide )`
+- `ayecode_template_layout_page_ids( $ids )` - the layout page IDs hidden from visitors. Runs only when the list is rebuilt, in the admin.
 - `ayecode_template_editor_notice( $notice, $post_id, $registered, $environment, $override )` - the notice shown in the editor when a template page is not the live design. `$notice` is an array with `message`, `url` and `label`, or null. Return null to show none, for example when your plugin renders the page content itself.
 
 Actions:

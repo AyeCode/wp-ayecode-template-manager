@@ -2,6 +2,10 @@
 
 All notable changes to the AyeCode Template Manager will be documented in this file.
 
+## [3.0.7-beta] - 2026-12-18
+- Layout pages are hidden from visitors: left out of page lists and the Page List block, the core, Yoast SEO and Rank Math sitemaps and search, and a 404 on a direct visit for anyone who cannot edit them - ADDED
+- `LayoutPages::mark_stale()` for host plugins to report changed template pages, and the `ayecode_template_layout_page_ids` filter - ADDED
+
 ## [3.0.6-beta] - 2026-12-16
 - Template state is derived (content hash on classic themes, customized block template on block themes); custom post statuses removed - CHANGED
 - Rows answer "what renders this": Site Editor, page builder, or a detected Elementor Pro / Bricks / Divi Theme Builder override - ADDED
